@@ -1,0 +1,376 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Nuevo Indicador - Crear Indicador" description="Crear un nuevo indicador de sostenibilidad o digitalización">
+  <div class="container mx-auto px-4 py-8">
+    <div class="max-w-3xl mx-auto">
+      <div class="mb-8">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">Crear Nuevo Indicador</h1>
+        <p class="text-gray-600">Completa el formulario para registrar un nuevo indicador</p>
+      </div>
+
+      <!-- Formulario -->
+      <div class="bg-white rounded-lg shadow-md p-8">
+        <form id="formNuevoIndicador" class="space-y-6">
+          <div>
+            <label for="nombre" class="block text-sm font-medium text-gray-700 mb-2">
+              Nombre del Indicador <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Ej: Emisiones de CO₂"
+            />
+            <p class="mt-1 text-sm text-gray-500">Nombre descriptivo del indicador</p>
+          </div>
+
+          <div>
+            <label for="tipo" class="block text-sm font-medium text-gray-700 mb-2">
+              Tipo <span class="text-red-500">*</span>
+            </label>
+            <select id="tipo" name="tipo" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              <option value="">Selecciona un tipo</option>
+              <option value="Sostenibilidad">Sostenibilidad</option>
+              <option value="Digitalización">Digitalización</option>
+              <option value="Energía">Energía</option>
+              <option value="Tecnología">Tecnología</option>
+              <option value="Residuos">Residuos</option>
+              <option value="Agua">Agua</option>
+              <option value="Ciberseguridad">Ciberseguridad</option>
+              <option value="Innovación">Innovación</option>
+            </select>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label for="valor" class="block text-sm font-medium text-gray-700 mb-2">
+                Valor <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="number"
+                id="valor"
+                name="valor"
+                step="0.01"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                placeholder="0.00"
+              />
+              <p class="mt-1 text-sm text-gray-500">Valor numérico del indicador</p>
+            </div>
+
+            <div>
+              <label for="unidad" class="block text-sm font-medium text-gray-700 mb-2">
+                Unidad <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="unidad"
+                name="unidad"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                placeholder="Ej: toneladas, kWh, %"
+              />
+              <p class="mt-1 text-sm text-gray-500">Unidad de medida</p>
+            </div>
+          </div>
+
+          <div>
+            <label for="ambito" class="block text-sm font-medium text-gray-700 mb-2">
+              Ámbito <span class="text-red-500">*</span>
+            </label>
+            <select id="ambito" name="ambito" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              <option value="">Selecciona un ámbito</option>
+              <option value="Local">Local</option>
+              <option value="Regional">Regional</option>
+              <option value="Nacional">Nacional</option>
+              <option value="Internacional">Internacional</option>
+              <option value="Global">Global</option>
+            </select>
+            <p class="mt-1 text-sm text-gray-500">Ámbito de aplicación del indicador</p>
+          </div>
+
+          <div>
+            <label for="categoria" class="block text-sm font-medium text-gray-700 mb-2">
+              Categoría <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="categoria"
+              name="categoria"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Ej: Ambiental, Operacional, Estratégico"
+            />
+            <p class="mt-1 text-sm text-gray-500">Categoría del indicador</p>
+          </div>
+
+          <div>
+            <label for="fecha" class="block text-sm font-medium text-gray-700 mb-2">
+              Fecha de Registro <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="date"
+              id="fecha"
+              name="fecha"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
+
+          <div>
+            <label for="descripcion" class="block text-sm font-medium text-gray-700 mb-2"> Descripción </label>
+            <textarea
+              id="descripcion"
+              name="descripcion"
+              rows="4"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Describe el indicador, su contexto y relevancia..."></textarea>
+            <p class="mt-1 text-sm text-gray-500">Información adicional sobre el indicador (opcional)</p>
+          </div>
+
+          <!-- Mensajes -->
+          <div id="mensajeError" class="hidden bg-red-50 border border-red-200 rounded-lg p-4">
+            <div class="flex">
+              <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <div>
+                <h3 class="text-sm font-medium text-red-800">Error al crear el indicador</h3>
+                <p class="text-sm text-red-700 mt-1" id="textoError"></p>
+              </div>
+            </div>
+          </div>
+
+          <div id="mensajeExito" class="hidden bg-green-50 border border-green-200 rounded-lg p-4">
+            <div class="flex">
+              <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <div>
+                <h3 class="text-sm font-medium text-green-800">¡Indicador creado correctamente!</h3>
+                <p class="text-sm text-green-700 mt-1">El indicador ha sido registrado en el sistema.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botones -->
+          <div class="flex gap-4 pt-4">
+            <button type="submit" id="btnGuardar" class="flex-1 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-semibold flex items-center justify-center">
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Guardar Indicador
+            </button>
+            <button type="button" id="btnLimpiar" class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-400 transition font-semibold"> Limpiar Formulario </button>
+          </div>
+
+          <div class="text-center">
+            <a href="/indicadores" class="text-blue-600 hover:text-blue-800 text-sm"> ← Volver a la lista de indicadores </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Guía de ayuda -->
+      <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
+        <h3 class="text-lg font-bold text-blue-900 mb-4">💡 Consejos para crear indicadores</h3>
+        <ul class="space-y-2 text-blue-800 text-sm">
+          <li class="flex items-start">
+            <svg class="w-4 h-4 mt-0.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <circle cx="10" cy="10" r="2"></circle>
+            </svg>
+            <span><strong>Nombre:</strong> Sea claro y descriptivo. Ej: "Consumo energético mensual"</span>
+          </li>
+          <li class="flex items-start">
+            <svg class="w-4 h-4 mt-0.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <circle cx="10" cy="10" r="2"></circle>
+            </svg>
+            <span><strong>Tipo:</strong> Clasifica correctamente para facilitar filtros posteriores</span>
+          </li>
+          <li class="flex items-start">
+            <svg class="w-4 h-4 mt-0.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <circle cx="10" cy="10" r="2"></circle>
+            </svg>
+            <span><strong>Valor y Unidad:</strong> Asegúrate de usar unidades estándar (kg, kWh, toneladas, %, etc.)</span>
+          </li>
+          <li class="flex items-start">
+            <svg class="w-4 h-4 mt-0.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <circle cx="10" cy="10" r="2"></circle>
+            </svg>
+            <span><strong>Descripción:</strong> Incluye contexto relevante para entender el indicador</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "https://localhost:7215/api/Indicadores";
+
+    // Establecer fecha actual por defecto
+    const fechaInput = document.getElementById("fecha") as HTMLInputElement;
+    if (fechaInput) {
+      fechaInput.value = new Date().toISOString().split("T")[0];
+    }
+
+    // Función para limpiar el formulario
+    function limpiarFormulario() {
+      const form = document.getElementById("formNuevoIndicador") as HTMLFormElement;
+      if (form) form.reset();
+      if (fechaInput) {
+        fechaInput.value = new Date().toISOString().split("T")[0];
+      }
+      ocultarMensajes();
+    }
+
+    // Función para mostrar mensajes
+    function mostrarError(mensaje: string) {
+      const errorDiv = document.getElementById("mensajeError");
+      const textoError = document.getElementById("textoError");
+      const exitoDiv = document.getElementById("mensajeExito");
+
+      if (errorDiv && textoError) {
+        textoError.textContent = mensaje;
+        errorDiv.classList.remove("hidden");
+      }
+      if (exitoDiv) exitoDiv.classList.add("hidden");
+    }
+
+    function mostrarExito() {
+      const exitoDiv = document.getElementById("mensajeExito");
+      const errorDiv = document.getElementById("mensajeError");
+
+      if (exitoDiv) exitoDiv.classList.remove("hidden");
+      if (errorDiv) errorDiv.classList.add("hidden");
+
+      setTimeout(() => {
+        if (exitoDiv) exitoDiv.classList.add("hidden");
+      }, 5000);
+    }
+
+    function ocultarMensajes() {
+      const exitoDiv = document.getElementById("mensajeExito");
+      const errorDiv = document.getElementById("mensajeError");
+
+      if (exitoDiv) exitoDiv.classList.add("hidden");
+      if (errorDiv) errorDiv.classList.add("hidden");
+    }
+
+    // Validación personalizada
+    function validarFormulario(datos: any): string | null {
+      if (!datos.nombre || datos.nombre.trim().length < 3) {
+        return "El nombre debe tener al menos 3 caracteres";
+      }
+
+      if (!datos.tipo || datos.tipo.trim() === "") {
+        return "Debe seleccionar un tipo";
+      }
+
+      if (isNaN(datos.valor) || datos.valor < 0) {
+        return "El valor debe ser un número positivo";
+      }
+
+      if (!datos.unidad || datos.unidad.trim().length < 1) {
+        return "La unidad es obligatoria";
+      }
+
+      if (!datos.ambito || datos.ambito.trim() === "") {
+        return "Debe seleccionar un ámbito";
+      }
+
+      if (!datos.categoria || datos.categoria.trim().length < 2) {
+        return "La categoría es obligatoria";
+      }
+
+      if (!datos.fecha) {
+        return "La fecha es obligatoria";
+      }
+      return null; // Sin errores
+    }
+
+    // Manejar envío del formulario
+    document.getElementById("formNuevoIndicador")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      ocultarMensajes();
+
+      const btnGuardar = document.getElementById("btnGuardar") as HTMLButtonElement;
+      if (btnGuardar) {
+        btnGuardar.disabled = true;
+        btnGuardar.innerHTML = `
+					<svg class="animate-spin h-5 w-5 mr-2" viewBox="0 0 24 24">
+						<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+						<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+					</svg>
+					Guardando...
+				`;
+      }
+
+      // Recoger datos del formulario
+      const indicadorDto = {
+        nombre: (document.getElementById("nombre") as HTMLInputElement).value,
+        tipo: (document.getElementById("tipo") as HTMLSelectElement).value,
+        valor: (document.getElementById("valor") as HTMLInputElement).value,
+        unidad: (document.getElementById("unidad") as HTMLInputElement).value,
+        ambito: (document.getElementById("ambito") as HTMLSelectElement).value,
+        categoria: (document.getElementById("categoria") as HTMLInputElement).value,
+        fecha: (document.getElementById("fecha") as HTMLInputElement).value,
+        descripcion: (document.getElementById("descripcion") as HTMLTextAreaElement).value || null,
+      };
+      // Validar
+      const errorValidacion = validarFormulario(indicadorDto);
+      if (errorValidacion) {
+        mostrarError(errorValidacion);
+        if (btnGuardar) {
+          btnGuardar.disabled = false;
+          btnGuardar.innerHTML = `
+					<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+					</svg>
+					Guardar Indicador
+				`;
+        }
+        return;
+      }
+
+      // Enviar a la API
+      try {
+        const response = await fetch(API_BASE, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(indicadorDto),
+        });
+
+        if (!response.ok) {
+          const errorData = await response.text();
+          throw new Error(errorData || "Error al crear el indicador");
+        }
+
+        mostrarExito();
+        limpiarFormulario();
+        // Scroll al mensaje de éxito
+        document.getElementById("mensajeExito")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (error) {
+        mostrarError(error.message || "Error al conectar con el servidor. Verifica que la API esté funcionando.");
+        console.error("Error:", error);
+      } finally {
+        if (btnGuardar) {
+          btnGuardar.disabled = false;
+          btnGuardar.innerHTML = `
+						<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+						</svg>
+						Guardar Indicador
+					`;
+        }
+      }
+    });
+
+    // Botón limpiar
+    document.getElementById("btnLimpiar")?.addEventListener("click", limpiarFormulario);
+  </script>
+</Layout>

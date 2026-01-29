@@ -1,0 +1,433 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Indicadores - Gestión de Indicadores" description="Consulta, filtra y gestiona indicadores de sostenibilidad y digitalización">
+  <div class="container mx-auto px-4 py-8">
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-gray-800 mb-2">Gestión de Indicadores</h1>
+      <p class="text-gray-600">Consulta, filtra y gestiona los indicadores de tu organización</p>
+    </div>
+
+    <!-- Filtros -->
+    <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">Filtros de Búsqueda</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div>
+          <label for="filtroTipo" class="block text-sm font-medium text-gray-700 mb-2">Filtrar por Tipo</label>
+          <select id="filtroTipo" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <option value="">Todos los tipos</option>
+            <option value="Sostenibilidad">Sostenibilidad</option>
+            <option value="Digitalización">Digitalización</option>
+            <option value="Energía">Energía</option>
+            <option value="Tecnología">Tecnología</option>
+          </select>
+        </div>
+        <div>
+          <label for="filtroFechaInicio" class="block text-sm font-medium text-gray-700 mb-2">Fecha Inicio</label>
+          <input type="date" id="filtroFechaInicio" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+        </div>
+        <div>
+          <label for="filtroFechaFin" class="block text-sm font-medium text-gray-700 mb-2">Fecha Fin</label>
+          <input type="date" id="filtroFechaFin" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+        </div>
+      </div>
+      <div class="mt-4 flex gap-4">
+        <button id="btnAplicarFiltros" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"> Aplicar Filtros </button>
+        <button id="btnLimpiarFiltros" class="bg-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-400 transition"> Limpiar </button>
+      </div>
+    </div>
+
+    <!-- Resumen -->
+    <div id="resumenContainer" class="grid md:grid-cols-4 gap-4 mb-8">
+      <!-- Se llenará dinámicamente -->
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="text-center py-12">
+      <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      <p class="mt-4 text-gray-600">Cargando indicadores...</p>
+    </div>
+
+    <!-- Lista de Indicadores -->
+    <div id="indicadoresContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+      <!-- Se llenará dinámicamente con JavaScript -->
+    </div>
+
+    <!-- Error Message -->
+    <div id="errorContainer" class="hidden bg-red-50 border border-red-200 rounded-lg p-6 text-center">
+      <svg class="w-12 h-12 text-red-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <h3 class="text-lg font-bold text-red-800 mb-2">Error al cargar los indicadores</h3>
+      <p class="text-red-600" id="errorMessage"></p>
+    </div>
+  </div>
+
+  <!-- Modal de Edición -->
+  <div id="modalEdicion" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-bold text-gray-800">Editar Indicador</h2>
+          <button id="btnCerrarModalEdicion" class="text-gray-500 hover:text-gray-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <form id="formEdicion">
+          <input type="hidden" id="editId" />
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+              <input type="text" id="editNombre" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Tipo</label>
+              <input type="text" id="editTipo" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Valor</label>
+              <input type="text" id="editValor" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Unidad</label>
+              <input type="text" id="editUnidad" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Ámbito</label>
+              <select id="editAmbito" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                <option value="">Selecciona un ámbito</option>
+                <option value="Local">Local</option>
+                <option value="Regional">Regional</option>
+                <option value="Nacional">Nacional</option>
+                <option value="Internacional">Internacional</option>
+                <option value="Global">Global</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Categoría</label>
+              <input type="text" id="editCategoria" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Fecha</label>
+              <input type="date" id="editFecha" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Descripción</label>
+              <textarea id="editDescripcion" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+          </div>
+          <div class="mt-6 flex gap-4">
+            <button type="submit" class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"> Guardar Cambios </button>
+            <button type="button" id="btnCancelarEdicion" class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400 transition"> Cancelar </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "https://localhost:7215/api/Indicadores";
+    let todosLosIndicadores = [];
+
+    // Cargar indicadores al iniciar
+    async function cargarIndicadores() {
+      try {
+        const response = await fetch(API_BASE);
+        if (!response.ok) throw new Error("Error al cargar los indicadores");
+
+        todosLosIndicadores = await response.json();
+        mostrarIndicadores(todosLosIndicadores);
+        await cargarResumen();
+
+        document.getElementById("loading")?.classList.add("hidden");
+        document.getElementById("indicadoresContainer")?.classList.remove("hidden");
+      } catch (error) {
+        console.error("Error:", error);
+        document.getElementById("loading")?.classList.add("hidden");
+        document.getElementById("errorContainer")?.classList.remove("hidden");
+        const errorMsg = document.getElementById("errorMessage");
+        if (errorMsg) errorMsg.textContent = error.message;
+      }
+    }
+
+    // Cargar resumen
+    async function cargarResumen() {
+      try {
+        const response = await fetch(`${API_BASE}/total-por-tipo`);
+        if (!response.ok) return;
+
+        const resumen = await response.json();
+        const container = document.getElementById("resumenContainer");
+        if (!container) return;
+
+        const tipos = Object.entries(resumen);
+        container.innerHTML = tipos
+          .map(
+            ([tipo, total]) => `
+					<div class="bg-white p-6 rounded-lg shadow-md">
+						<div class="text-3xl font-bold text-blue-600 mb-2">${total}</div>
+						<div class="text-gray-600">${tipo}</div>
+					</div>
+				`,
+          )
+          .join("");
+      } catch (error) {
+        console.error("Error al cargar resumen:", error);
+      }
+    }
+
+    // Mostrar indicadores
+    function mostrarIndicadores(indicadores) {
+      const container = document.getElementById("indicadoresContainer");
+      if (!container) return;
+
+      if (indicadores.length === 0) {
+        container.innerHTML = '<div class="col-span-full text-center py-12 text-gray-500">No se encontraron indicadores</div>';
+        return;
+      }
+
+      container.innerHTML = indicadores
+        .map(
+          (ind) => `
+				<div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+					<div class="flex justify-between items-start mb-4">
+						<div>
+							<h3 class="text-lg font-bold text-gray-800">${ind.nombre || "Sin nombre"}</h3>
+							<span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mt-2">
+								${ind.tipo || "Sin tipo"}
+							</span>
+							${ind.categoria ? `<span class="inline-block bg-green-100 text-green-800 text-xs px-2 py-1 rounded mt-2 ml-2">${ind.categoria}</span>` : ""}
+						</div>
+						<div class="text-right">
+							<div class="text-2xl font-bold text-green-600">${ind.valor || 0}</div>
+							<div class="text-sm text-gray-500">${ind.unidad || ""}</div>
+						</div>
+					</div>
+					${ind.descripcion ? `<p class="text-gray-600 text-sm mb-4">${ind.descripcion.substring(0, 100)}${ind.descripcion.length > 100 ? "..." : ""}</p>` : ""}
+					${ind.fecha ? `<p class="text-xs text-gray-500 mb-4">📅 ${new Date(ind.fecha).toLocaleDateString("es-ES")}</p>` : ""}
+					<div class="flex gap-2">
+						<button onclick="editarIndicador(${ind.id})" class="flex-1 bg-yellow-500 text-white py-2 rounded hover:bg-yellow-600 transition text-sm">
+							✏️ Editar
+						</button>
+						<button onclick="eliminarIndicador(${ind.id})" class="flex-1 bg-red-600 text-white py-2 rounded hover:bg-red-700 transition text-sm">
+							🗑️ Eliminar
+						</button>
+					</div>
+				</div>
+			`,
+        )
+        .join("");
+    }
+
+    // Editar indicador
+    window.verDetalle = async function (id) {
+      try {
+        const response = await fetch(`${API_BASE}/${id}`);
+        if (!response.ok) throw new Error("Error al cargar el detalle");
+
+        const indicador = await response.json();
+        const modal = document.getElementById("modalResumen");
+        const content = document.getElementById("modalContent");
+
+        if (content) {
+          content.innerHTML = `
+						<div class="space-y-4">
+							<div class="border-b pb-4">
+								<h3 class="text-xl font-bold text-gray-800">${indicador.nombre}</h3>
+								<span class="inline-block bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded mt-2">
+									${indicador.tipo}
+								</span>
+							</div>
+							<div class="grid grid-cols-2 gap-4">
+								<div class="bg-gray-50 p-4 rounded">
+									<div class="text-sm text-gray-600">Valor</div>
+									<div class="text-2xl font-bold text-green-600">${indicador.valor} ${indicador.unidad}</div>
+								</div>
+								<div class="bg-gray-50 p-4 rounded">
+									<div class="text-sm text-gray-600">Categoría</div>
+									<div class="text-lg font-semibold text-gray-800">${indicador.categoria || "N/A"}</div>
+								</div>
+							</div>
+							${
+                indicador.descripcion
+                  ? `
+								<div>
+									<div class="text-sm font-semibold text-gray-700 mb-2">Descripción</div>
+									<p class="text-gray-600">${indicador.descripcion}</p>
+								</div>
+							`
+                  : ""
+              }
+							${
+                indicador.fecha
+                  ? `
+								<div>
+									<div class="text-sm font-semibold text-gray-700 mb-2">Fecha de Registro</div>
+									<p class="text-gray-600">${new Date(indicador.fecha).toLocaleDateString("es-ES", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}</p>
+								</div>
+							`
+                  : ""
+              }
+						</div>
+					`;
+        }
+
+        modal?.classList.remove("hidden");
+        modal?.classList.add("flex");
+      } catch (error) {
+        alert("Error al cargar el detalle: " + error.message);
+      }
+    };
+
+    // Editar indicador
+    window.editarIndicador = async function (id) {
+      try {
+        const response = await fetch(`${API_BASE}/${id}`);
+        if (!response.ok) throw new Error("Error al cargar el indicador");
+
+        const indicador = await response.json();
+
+        (document.getElementById("editId") as HTMLInputElement).value = indicador.id;
+        (document.getElementById("editNombre") as HTMLInputElement).value = indicador.nombre;
+        (document.getElementById("editTipo") as HTMLInputElement).value = indicador.tipo;
+        (document.getElementById("editValor") as HTMLInputElement).value = indicador.valor;
+        (document.getElementById("editUnidad") as HTMLInputElement).value = indicador.unidad;
+        (document.getElementById("editAmbito") as HTMLSelectElement).value = indicador.ambito || "";
+        (document.getElementById("editCategoria") as HTMLInputElement).value = indicador.categoria || "";
+        (document.getElementById("editDescripcion") as HTMLTextAreaElement).value = indicador.descripcion || "";
+
+        if (indicador.fecha) {
+          const fecha = new Date(indicador.fecha);
+          (document.getElementById("editFecha") as HTMLInputElement).value = fecha.toISOString().split("T")[0];
+        }
+
+        const modal = document.getElementById("modalEdicion");
+        modal?.classList.remove("hidden");
+        modal?.classList.add("flex");
+      } catch (error) {
+        alert("Error al cargar el indicador: " + error.message);
+      }
+    };
+
+    // Eliminar indicador
+    window.eliminarIndicador = async function (id) {
+      if (!confirm("¿Estás seguro de que deseas eliminar este indicador?")) return;
+
+      try {
+        const response = await fetch(`${API_BASE}/${id}`, {
+          method: "DELETE",
+        });
+
+        if (!response.ok) throw new Error("Error al eliminar el indicador");
+
+        alert("Indicador eliminado correctamente");
+        await cargarIndicadores();
+      } catch (error) {
+        alert("Error al eliminar: " + error.message);
+      }
+    };
+
+    // Aplicar filtros
+    document.getElementById("btnAplicarFiltros")?.addEventListener("click", async () => {
+      const tipo = (document.getElementById("filtroTipo") as HTMLSelectElement).value;
+      const fechaInicio = (document.getElementById("filtroFechaInicio") as HTMLInputElement).value;
+      const fechaFin = (document.getElementById("filtroFechaFin") as HTMLInputElement).value;
+
+      try {
+        let url = API_BASE;
+
+        if (tipo && fechaInicio && fechaFin) {
+          // Filtrar localmente si hay tipo y fechas
+          let filtrados = todosLosIndicadores.filter((ind) => {
+            const matchTipo = ind.tipo === tipo;
+            const fecha = new Date(ind.fecha);
+            const inicio = new Date(fechaInicio);
+            const fin = new Date(fechaFin);
+            return matchTipo && fecha >= inicio && fecha <= fin;
+          });
+          mostrarIndicadores(filtrados);
+        } else if (tipo) {
+          const response = await fetch(`${API_BASE}/tipo/${tipo}`);
+          if (!response.ok) throw new Error("Error al filtrar");
+          const datos = await response.json();
+          mostrarIndicadores(datos);
+        } else if (fechaInicio && fechaFin) {
+          const response = await fetch(`${API_BASE}/fecha-rango?fechaInicio=${fechaInicio}&fechaFin=${fechaFin}`);
+          if (!response.ok) throw new Error("Error al filtrar");
+          const datos = await response.json();
+          mostrarIndicadores(datos);
+        } else {
+          mostrarIndicadores(todosLosIndicadores);
+        }
+      } catch (error) {
+        alert("Error al aplicar filtros: " + error.message);
+      }
+    });
+
+    // Limpiar filtros
+    document.getElementById("btnLimpiarFiltros")?.addEventListener("click", () => {
+      (document.getElementById("filtroTipo") as HTMLSelectElement).value = "";
+      (document.getElementById("filtroFechaInicio") as HTMLInputElement).value = "";
+      (document.getElementById("filtroFechaFin") as HTMLInputElement).value = "";
+      mostrarIndicadores(todosLosIndicadores);
+    });
+
+    // Cerrar modales
+
+    document.getElementById("btnCerrarModalEdicion")?.addEventListener("click", () => {
+      document.getElementById("modalEdicion")?.classList.add("hidden");
+      document.getElementById("modalEdicion")?.classList.remove("flex");
+    });
+
+    document.getElementById("btnCancelarEdicion")?.addEventListener("click", () => {
+      document.getElementById("modalEdicion")?.classList.add("hidden");
+      document.getElementById("modalEdicion")?.classList.remove("flex");
+    });
+
+    // Enviar formulario de edición
+    document.getElementById("formEdicion")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const id = (document.getElementById("editId") as HTMLInputElement).value;
+      const indicadorDto = {
+        Nombre: (document.getElementById("editNombre") as HTMLInputElement).value,
+        Tipo: (document.getElementById("editTipo") as HTMLInputElement).value,
+        Valor: (document.getElementById("editValor") as HTMLInputElement).value,
+        Unidad: (document.getElementById("editUnidad") as HTMLInputElement).value,
+        Ambito: (document.getElementById("editAmbito") as HTMLSelectElement).value,
+        Categoria: (document.getElementById("editCategoria") as HTMLInputElement).value,
+        Fecha: (document.getElementById("editFecha") as HTMLInputElement).value,
+        Descripcion: (document.getElementById("editDescripcion") as HTMLTextAreaElement).value,
+      };
+
+      try {
+        const response = await fetch(`${API_BASE}/${id}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(indicadorDto),
+        });
+
+        if (!response.ok) throw new Error("Error al actualizar el indicador");
+
+        alert("Indicador actualizado correctamente");
+        document.getElementById("modalEdicion")?.classList.add("hidden");
+        document.getElementById("modalEdicion")?.classList.remove("flex");
+        await cargarIndicadores();
+      } catch (error) {
+        alert("Error al actualizar: " + error.message);
+      }
+    });
+
+    // Inicializar
+    cargarIndicadores();
+  </script>
+</Layout>

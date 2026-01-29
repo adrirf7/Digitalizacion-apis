@@ -1,0 +1,106 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Inicio - Indicadores Sostenibles" description="Sistema de gestión de indicadores para el seguimiento de iniciativas de digitalización y sostenibilidad empresarial">
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-green-50 to-blue-50 py-20">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-5xl font-bold text-gray-800 mb-6">
+          Indicadores de <span class="text-green-600">Sostenibilidad</span> y <span class="text-blue-600">Digitalización</span>
+        </h1>
+        <p class="text-xl text-gray-600 mb-8">
+          Plataforma integral para el seguimiento, análisis y gestión de indicadores clave de rendimiento en sostenibilidad y transformación digital
+        </p>
+        <div class="flex gap-4 justify-center">
+          <a href="/indicadores" class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition shadow-lg"> Ver Indicadores </a>
+          <a href="/nuevo-indicador" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition shadow-lg"> Crear Indicador </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Propósito de la Aplicación -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Propósito de la Aplicación</h2>
+        <div class="prose prose-lg max-w-none text-gray-600">
+          <p class="text-lg leading-relaxed mb-6">
+            Esta plataforma nace con el objetivo de proporcionar una herramienta centralizada y eficiente para el
+            <strong>seguimiento de indicadores</strong> relacionados con dos de los pilares fundamentales del desarrollo empresarial moderno: la <strong
+              >sostenibilidad ambiental</strong
+            > y la <strong>transformación digital</strong>.
+          </p>
+          <p class="text-lg leading-relaxed mb-6">
+            Mediante la recopilación, análisis y visualización de datos clave, la aplicación permite a las organizaciones tomar decisiones informadas, identificar áreas de mejora y
+            medir el progreso hacia sus objetivos estratégicos en materia de responsabilidad ambiental e innovación tecnológica.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contexto del Proyecto -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Contexto del Proyecto</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-white p-8 rounded-lg shadow-md">
+            <div class="flex items-center mb-4">
+              <div class="bg-green-100 p-3 rounded-lg">
+                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-800 ml-4">Sostenibilidad</h3>
+            </div>
+            <p class="text-gray-600">
+              En un contexto de creciente conciencia ambiental y regulación cada vez más estricta, las empresas deben demostrar su compromiso con prácticas sostenibles. Esta
+              aplicación facilita el seguimiento de indicadores como emisiones de CO₂, consumo energético, gestión de residuos y uso de recursos renovables.
+            </p>
+          </div>
+          <div class="bg-white p-8 rounded-lg shadow-md">
+            <div class="flex items-center mb-4">
+              <div class="bg-blue-100 p-3 rounded-lg">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-800 ml-4">Digitalización</h3>
+            </div>
+            <p class="text-gray-600">
+              La transformación digital es clave para la competitividad empresarial. La aplicación permite monitorizar indicadores de adopción tecnológica, automatización de
+              procesos, nivel de digitalización de servicios, ciberseguridad y capacitación digital del personal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="py-16 bg-gradient-to-r from-green-600 to-blue-600 text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-4">Comienza a Gestionar tus Indicadores</h2>
+      <p class="text-xl mb-8 opacity-90">Consulta, crea y analiza indicadores de forma sencilla y eficiente</p>
+      <div class="flex gap-4 justify-center flex-wrap">
+        <a href="/indicadores" class="bg-white text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition shadow-lg"> Explorar Indicadores </a>
+        <a href="/galeria" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition">
+          Ver Galería
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

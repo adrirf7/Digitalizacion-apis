@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const imagenes = [
+	{
+		titulo: "Energías Renovables",
+		descripcion: "Paneles solares y energía limpia para un futuro sostenible",
+		categoria: "Sostenibilidad",
+		url: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80"
+	},
+	{
+		titulo: "Transformación Digital",
+		descripcion: "Innovación tecnológica y conectividad global",
+		categoria: "Digitalización",
+		url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80"
+	},
+	{
+		titulo: "Tecnología Verde",
+		descripcion: "Integración de tecnología y medio ambiente",
+		categoria: "Sostenibilidad",
+		url: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80"
+	},
+	{
+		titulo: "Centro de Datos",
+		descripcion: "Infraestructura digital moderna y eficiente",
+		categoria: "Digitalización",
+		url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80"
+	},
+	{
+		titulo: "Movilidad Sostenible",
+		descripcion: "Vehículos eléctricos y transporte limpio",
+		categoria: "Sostenibilidad",
+		url: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=800&q=80"
+	},
+	{
+		titulo: "IoT y Smart Cities",
+		descripcion: "Ciudades inteligentes conectadas",
+		categoria: "Digitalización",
+		url: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&q=80"
+	},
+	{
+		titulo: "Agricultura Sostenible",
+		descripcion: "Prácticas agrícolas respetuosas con el medio ambiente",
+		categoria: "Sostenibilidad",
+		url: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80"
+	},
+	{
+		titulo: "Inteligencia Artificial",
+		descripcion: "IA y machine learning para optimización de procesos",
+		categoria: "Digitalización",
+		url: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80"
+	},
+	{
+		titulo: "Reciclaje y Economía Circular",
+		descripcion: "Gestión eficiente de residuos y recursos",
+		categoria: "Sostenibilidad",
+		url: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800&q=80"
+	},
+	{
+		titulo: "Ciberseguridad",
+		descripcion: "Protección de datos y sistemas digitales",
+		categoria: "Digitalización",
+		url: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&q=80"
+	},
+	{
+		titulo: "Bosques y Reforestación",
+		descripcion: "Conservación de ecosistemas naturales",
+		categoria: "Sostenibilidad",
+		url: "https://images.unsplash.com/photo-1511497584788-876760111969?w=800&q=80"
+	},
+	{
+		titulo: "Cloud Computing",
+		descripcion: "Computación en la nube y servicios escalables",
+		categoria: "Digitalización",
+		url: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&q=80"
+	}
+];
+---
+
+<Layout 
+	title="Galería - Digitalización y Sostenibilidad" 
+	description="Galería de imágenes sobre digitalización, sostenibilidad y tecnología verde"
+>
+	<div class="container mx-auto px-4 py-8">
+		<div class="mb-8">
+			<h1 class="text-4xl font-bold text-gray-800 mb-2">Galería Visual</h1>
+			<p class="text-gray-600">Explora imágenes relacionadas con digitalización y sostenibilidad</p>
+		</div>
+
+		<!-- Grid de imágenes -->
+		<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+			{imagenes.map((imagen, index) => (
+				<div 
+					class="galeria-item bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition transform hover:-translate-y-1" 
+					data-categoria={imagen.categoria}
+				>
+					<div class="relative overflow-hidden h-64">
+						<img 
+							src={imagen.url} 
+							alt={imagen.titulo}
+							class="w-full h-full object-cover transition duration-300 hover:scale-110"
+							loading="lazy"
+						/>
+						<div class="absolute top-4 right-4">
+							<span class={`px-3 py-1 rounded-full text-xs font-semibold ${
+								imagen.categoria === 'Sostenibilidad' 
+									? 'bg-green-500 text-white' 
+									: 'bg-blue-500 text-white'
+							}`}>
+								{imagen.categoria}
+							</span>
+						</div>
+					</div>
+					<div class="p-6">
+						<h3 class="text-xl font-bold text-gray-800 mb-2">{imagen.titulo}</h3>
+						<p class="text-gray-600 text-sm">{imagen.descripcion}</p>
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+
+</Layout>
